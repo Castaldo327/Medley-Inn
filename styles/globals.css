@@ -1,0 +1,815 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLOBAL STYLES — Vermont B&B
+   Design direction: Refined organic luxury. Warm, unhurried, handcrafted.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ───────────────────────────────────────────────────────────
+   Loaded here as @import for CSS; also declared in app/layout.tsx via
+   next/font/google for proper preloading and performance.
+   Display:  Cormorant Garamond — old-style serif, editorial elegance
+   Body:     Lora — warm humanist serif, highly readable
+   Sans:     DM Sans — clean, modern for UI labels / buttons
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ─── CSS Custom Properties (Design Tokens) ─────────────────────────────────
+   Single source of truth. All colors, spacing, and transitions live here.
+   Tailwind config mirrors these via the `colors` extension.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-cream:          #F5F0E8;
+  --color-parchment:      #EDE5D0;
+  --color-parchment-dark: #E0D4BA;
+  --color-sage:           #7A8C6E;
+  --color-sage-dark:      #5C6B52;
+  --color-sage-light:     #A3B393;
+  --color-bark:           #4A3728;
+  --color-bark-light:     #6B5344;
+  --color-stone:          #9E9085;
+  --color-stone-light:    #BEB5AB;
+  --color-gold:           #C4973A;
+  --color-gold-light:     #D9B46A;
+  --color-gold-pale:      #F0E4C4;
+  --color-charcoal:       #2C2C2C;
+  --color-white:          #FFFFFF;
+
+  /* Typography scale */
+  --font-display:   'Cormorant Garamond', Georgia, serif;
+  --font-serif:     'Lora', Georgia, serif;
+  --font-sans:      'DM Sans', system-ui, sans-serif;
+
+  /* Spacing */
+  --section-padding-y:    5rem;
+  --section-padding-x:    1.5rem;
+  --container-max:        80rem;
+
+  /* Transitions */
+  --transition-fast:      150ms ease;
+  --transition-base:      250ms ease;
+  --transition-slow:      400ms ease;
+  --transition-page:      600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Shadows */
+  --shadow-warm-sm:  0 1px 3px rgba(74, 55, 40, 0.10);
+  --shadow-warm:     0 4px 16px rgba(74, 55, 40, 0.12);
+  --shadow-warm-lg:  0 8px 32px rgba(74, 55, 40, 0.16);
+  --shadow-warm-xl:  0 16px 48px rgba(74, 55, 40, 0.20);
+
+  /* Border radius */
+  --radius-sm:  0.25rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  1rem;
+  --radius-xl:  1.5rem;
+}
+
+/* ─── Base Reset & Document ──────────────────────────────────────────────────  */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    background-color: var(--color-cream);
+    color: var(--color-bark-light);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grain overlay on the entire page — gives it texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 1;
+  }
+
+  /* ─── Headings ─────────────────────────────────────────────────────────── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--color-bark);
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+  h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+  h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+  h4 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+  h5 { font-size: 1.125rem; }
+  h6 { font-size: 1rem; }
+
+  /* ─── Body text ────────────────────────────────────────────────────────── */
+  p {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-bark-light);
+  }
+
+  /* ─── Links ────────────────────────────────────────────────────────────── */
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  a:hover {
+    color: var(--color-gold);
+  }
+
+  /* ─── Images ───────────────────────────────────────────────────────────── */
+  img, video {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* ─── Focus styles ─────────────────────────────────────────────────────── */
+  :focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* ─── Selection ────────────────────────────────────────────────────────── */
+  ::selection {
+    background-color: var(--color-gold-pale);
+    color: var(--color-bark);
+  }
+
+  /* ─── Scrollbar ────────────────────────────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-parchment);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-stone-light);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-stone);
+  }
+
+  /* ─── Form elements ────────────────────────────────────────────────────── */
+  input, textarea, select {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    cursor: pointer;
+  }
+}
+
+/* ─── Component Layer ────────────────────────────────────────────────────────
+   Reusable component classes applied across the site.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+
+  /* ── Container ── */
+  .container-site {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--section-padding-x);
+    padding-right: var(--section-padding-x);
+  }
+
+  @media (min-width: 640px) {
+    .container-site {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-site {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* ── Section wrapper ── */
+  .section {
+    padding-top: var(--section-padding-y);
+    padding-bottom: var(--section-padding-y);
+  }
+
+  .section-lg {
+    padding-top: calc(var(--section-padding-y) * 1.6);
+    padding-bottom: calc(var(--section-padding-y) * 1.6);
+  }
+
+  /* ── Section label (eyebrow text above headings) ── */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-sage);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── Decorative divider ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-parchment-dark);
+  }
+
+  .divider-icon {
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+  }
+
+  /* ── Ornamental leaf separator ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    color: var(--color-sage-light);
+    font-size: 1.25rem;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.875rem 2rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid transparent;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 3px;
+  }
+
+  /* Primary — dark bark fill */
+  .btn-primary {
+    background-color: var(--color-bark);
+    color: var(--color-cream);
+    border-color: var(--color-bark);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-bark-light);
+    border-color: var(--color-bark-light);
+    color: var(--color-cream);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-warm-lg);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-warm);
+  }
+
+  /* Secondary — sage outlined */
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-bark);
+    border-color: var(--color-bark);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-bark);
+    color: var(--color-cream);
+    transform: translateY(-1px);
+  }
+
+  /* Gold / CTA */
+  .btn-gold {
+    background-color: var(--color-gold);
+    color: var(--color-white);
+    border-color: var(--color-gold);
+  }
+
+  .btn-gold:hover {
+    background-color: #b3882d;
+    border-color: #b3882d;
+    color: var(--color-white);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(196, 151, 58, 0.35);
+  }
+
+  /* Ghost — for use on dark/image backgrounds */
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-cream);
+    border-color: rgba(245, 240, 232, 0.6);
+  }
+
+  .btn-ghost:hover {
+    background-color: rgba(245, 240, 232, 0.15);
+    border-color: var(--color-cream);
+    color: var(--color-cream);
+    transform: translateY(-1px);
+  }
+
+  /* Small variant */
+  .btn-sm {
+    font-size: 0.75rem;
+    padding: 0.625rem 1.25rem;
+  }
+
+  /* Large variant */
+  .btn-lg {
+    font-size: 0.875rem;
+    padding: 1.125rem 2.5rem;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-warm);
+    transition: box-shadow var(--transition-base), transform var(--transition-base);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-warm-xl);
+    transform: translateY(-3px);
+  }
+
+  .card-parchment {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-parchment-dark);
+  }
+
+  /* ── Form inputs ── */
+  .input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-white);
+    border: 1.5px solid var(--color-parchment-dark);
+    border-radius: var(--radius-sm);
+    color: var(--color-bark);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    appearance: none;
+  }
+
+  .input::placeholder {
+    color: var(--color-stone-light);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 3px rgba(122, 140, 110, 0.15);
+  }
+
+  .input:disabled {
+    background-color: var(--color-parchment);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .input-error {
+    border-color: #C0392B;
+  }
+
+  .input-error:focus {
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+  }
+
+  .label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── Image overlays ── */
+  .img-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .img-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 40%,
+      rgba(44, 30, 18, 0.55) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* ── Prose styling ── */
+  .prose-warm {
+    color: var(--color-bark-light);
+    line-height: 1.8;
+  }
+
+  .prose-warm h2, .prose-warm h3 {
+    color: var(--color-bark);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .prose-warm p {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose-warm strong {
+    color: var(--color-bark);
+    font-weight: 600;
+  }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .badge-sage {
+    background-color: rgba(122, 140, 110, 0.15);
+    color: var(--color-sage-dark);
+  }
+
+  .badge-gold {
+    background-color: rgba(196, 151, 58, 0.15);
+    color: #8B6820;
+  }
+
+  .badge-bark {
+    background-color: var(--color-bark);
+    color: var(--color-cream);
+  }
+
+  /* ── Skeleton loader ── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-parchment) 25%,
+      var(--color-parchment-dark) 50%,
+      var(--color-parchment) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s infinite;
+    border-radius: var(--radius-sm);
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    background-color: var(--color-bark);
+    padding: 5rem 0 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center top, rgba(196,151,58,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .page-header h1 {
+    color: var(--color-cream);
+  }
+
+  .page-header .eyebrow {
+    color: var(--color-gold-light);
+  }
+
+  .page-header p {
+    color: var(--color-stone-light);
+  }
+
+  /* ── Star rating ── */
+  .stars {
+    display: inline-flex;
+    gap: 0.125rem;
+    color: var(--color-gold);
+  }
+
+  /* ── Horizontal rule ── */
+  .hr-warm {
+    border: none;
+    border-top: 1px solid var(--color-parchment-dark);
+    margin: 2rem 0;
+  }
+
+  /* ── Price display ── */
+  .price-display {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-bark);
+    line-height: 1;
+  }
+
+  .price-display span {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--color-stone);
+    font-weight: 400;
+  }
+}
+
+/* ─── Utility Layer ──────────────────────────────────────────────────────────  */
+
+@layer utilities {
+
+  /* ── Text color utilities ── */
+  .text-bark     { color: var(--color-bark); }
+  .text-bark-lt  { color: var(--color-bark-light); }
+  .text-sage     { color: var(--color-sage); }
+  .text-gold     { color: var(--color-gold); }
+  .text-stone    { color: var(--color-stone); }
+  .text-cream    { color: var(--color-cream); }
+
+  /* ── Background utilities ── */
+  .bg-cream      { background-color: var(--color-cream); }
+  .bg-parchment  { background-color: var(--color-parchment); }
+  .bg-bark       { background-color: var(--color-bark); }
+  .bg-sage       { background-color: var(--color-sage); }
+
+  /* ── Font family utilities ── */
+  .font-display  { font-family: var(--font-display); }
+  .font-serif    { font-family: var(--font-serif); }
+  .font-sans     { font-family: var(--font-sans); }
+
+  /* ── Tracking ── */
+  .tracking-luxury { letter-spacing: 0.15em; }
+  .tracking-widest { letter-spacing: 0.2em; }
+
+  /* ── Animations ── */
+  .animate-fade-up {
+    opacity: 0;
+    animation: fade-up 0.7s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    opacity: 0;
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+
+  /* ── Image zoom on hover ── */
+  .img-zoom {
+    overflow: hidden;
+  }
+
+  .img-zoom img {
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .img-zoom:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ── Visually hidden (accessible) ── */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────────  */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes nav-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ─── React Day Picker overrides ─────────────────────────────────────────────
+   Styles the date picker component to match our design system.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.rdp {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: var(--color-sage);
+  --rdp-background-color: rgba(122, 140, 110, 0.10);
+  --rdp-accent-color-dark: var(--color-sage-dark);
+  --rdp-background-color-dark: rgba(122, 140, 110, 0.20);
+  --rdp-outline: 2px solid var(--color-sage);
+  --rdp-outline-selected: 2px solid var(--color-bark);
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.rdp-day_selected,
+.rdp-day_selected:focus-visible,
+.rdp-day_selected:hover {
+  background-color: var(--color-bark) !important;
+  color: var(--color-cream) !important;
+}
+
+.rdp-day_range_middle {
+  background-color: rgba(122, 140, 110, 0.15) !important;
+  color: var(--color-bark) !important;
+  border-radius: 0 !important;
+}
+
+.rdp-day_range_start,
+.rdp-day_range_end {
+  background-color: var(--color-bark) !important;
+  color: var(--color-cream) !important;
+}
+
+.rdp-day:hover:not(.rdp-day_selected):not(.rdp-day_disabled) {
+  background-color: var(--color-parchment) !important;
+  color: var(--color-bark) !important;
+}
+
+.rdp-day_disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.rdp-head_cell {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+.rdp-caption_label {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-bark);
+}
+
+.rdp-nav_button:hover {
+  background-color: var(--color-parchment) !important;
+}
+
+/* ─── Sonner toast overrides ─────────────────────────────────────────────────  */
+
+[data-sonner-toaster] {
+  --normal-bg: var(--color-white);
+  --normal-border: var(--color-parchment-dark);
+  --normal-text: var(--color-bark);
+  --success-bg: #f0f7ee;
+  --success-border: var(--color-sage-light);
+  --success-text: var(--color-sage-dark);
+  --error-bg: #fff0ee;
+  --error-border: #e8b4b0;
+  --error-text: #7a2020;
+  font-family: var(--font-sans) !important;
+}
+
+/* ─── Font weight utilities ──────────────────────────────────────────────────
+   Tailwind uses named weights (font-semibold, font-medium) not numeric ones.
+   These aliases let us use font-300 through font-700 as shorthand.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .font-300 { font-weight: 300; }
+  .font-400 { font-weight: 400; }
+  .font-500 { font-weight: 500; }
+  .font-600 { font-weight: 600; }
+  .font-700 { font-weight: 700; }
+
+  /* Extra transition durations not in Tailwind's default scale */
+  .duration-180 { transition-duration: 180ms; }
+  .duration-400 { transition-duration: 400ms; }
+  .duration-600 { transition-duration: 600ms; }
+
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ─── Print styles ───────────────────────────────────────────────────────────  */
+
+@media print {
+  body::before { display: none; }
+  .no-print    { display: none !important; }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+  }
+}
