@@ -12,7 +12,7 @@ import ActivityGrid from '@/components/things-to-do/ActivityGrid';
 export const metadata: Metadata = {
   title: 'Things To Do',
   description:
-    'Discover the best of Vermont from our doorstep. Hiking, skiing, foliage drives, farm-to-table dining, and more — all within minutes of the inn.',
+    'Discover the best of Maine from our doorstep. Hiking, skiing, foliage drives, farm-to-table dining, and more — all within minutes of the inn.',
 };
 
 export default function ThingsToDoPage() {
@@ -24,14 +24,14 @@ export default function ThingsToDoPage() {
       <div className="page-header">
         <div className="container-site">
           <span className="eyebrow" style={{ color: 'var(--color-gold-light)' }}>
-            Explore Vermont
+            Explore Maine
           </span>
           <h1 className="mt-2 mb-3">Things To Do</h1>
           <p
             className="font-serif max-w-xl mx-auto leading-relaxed"
             style={{ color: 'rgba(245,240,232,0.75)' }}
           >
-            Vermont rewards in every season. Here's our curated guide to
+            Maine rewards in every season. Here's our curated guide to
             everything within reach of the inn — from ridgeline hikes to
             hidden sugarhouses.
           </p>
@@ -138,7 +138,7 @@ export default function ThingsToDoPage() {
               </h2>
             </div>
             <p className="font-serif text-sm text-[var(--color-stone)] max-w-xs sm:text-right leading-relaxed">
-              Filter by category or season — or just browse and let Vermont
+              Filter by category or season — or just browse and let Maine
               surprise you.
             </p>
           </div>
@@ -196,7 +196,7 @@ export default function ThingsToDoPage() {
             style={{ color: 'rgba(245,240,232,0.7)' }}
           >
             The inn puts everything on this page within easy reach. Book a room
-            and let Vermont do the rest.
+            and let Maine do the rest.
           </p>
           <Link href="/rooms" className="btn btn-gold btn-lg">
             Check Availability

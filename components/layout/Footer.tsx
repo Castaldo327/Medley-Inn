@@ -26,9 +26,9 @@ import {
 // TODO: Update all contact info and social links with real data
 
 const CONTACT = {
-  address: '123 Maple Lane, Stowe, VT 05672', // TODO: Real address
-  phone:   '(802) 555-0100',                  // TODO: Real phone
-  email:   'hello@your-bnb.com',              // TODO: Real email
+  address: '33 Sea View Drive, Lincolnville, ME 04849', // TODO: Real address
+  phone:   '908-555-0000',                  // TODO: Real phone
+  email:   'hello@medleyinn.com',              // TODO: Real email
 };
 
 const SOCIAL = {
@@ -78,7 +78,7 @@ export default function Footer() {
               </div>
               <div className="flex flex-col leading-none">
                 <span className="font-display text-lg font-400 text-[var(--color-cream)]">
-                  Vermont Inn
+                  Medley Inn
                 </span>
                 <span className="font-sans text-[0.6rem] tracking-[0.18em] uppercase text-[var(--color-stone)]">
                   Bed &amp; Breakfast
@@ -89,7 +89,7 @@ export default function Footer() {
             {/* Tagline */}
             {/* TODO: Replace with real inn tagline */}
             <p className="font-serif text-sm text-[var(--color-stone)] leading-relaxed mb-6 italic">
-              &ldquo;Where Vermont hospitality feels like coming home.&rdquo;
+              &ldquo;Where Maine hospitality feels like coming home.&rdquo;
             </p>
 
             {/* Social links */}
@@ -264,7 +264,7 @@ export default function Footer() {
           <p className="font-sans text-xs text-[var(--color-stone)] opacity-70 text-center sm:text-left">
             &copy; {year}{' '}
             {/* TODO: Replace with real B&B legal name */}
-            Vermont Bed &amp; Breakfast, LLC. All rights reserved.
+            Maine Bed &amp; Breakfast, LLC. All rights reserved.
           </p>
           <ul className="flex items-center gap-4" role="list">
             {LEGAL_LINKS.map((link) => (

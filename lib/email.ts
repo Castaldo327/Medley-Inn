@@ -20,10 +20,10 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : (null as unknown as Resend);
 
-const FROM = `${process.env.RESEND_FROM_NAME ?? 'Vermont Bed & Breakfast'} <${process.env.RESEND_FROM_EMAIL ?? 'reservations@resend.dev'}>`;
-const BNB_NAME = process.env.NEXT_PUBLIC_BNB_NAME ?? 'Vermont Bed & Breakfast';
-const BNB_EMAIL = process.env.NEXT_PUBLIC_BNB_EMAIL ?? 'hello@your-bnb.com';
-const BNB_PHONE = process.env.NEXT_PUBLIC_BNB_PHONE ?? '(802) 555-0100';
+const FROM = `${process.env.RESEND_FROM_NAME ?? 'Medley Bed & Breakfast'} <${process.env.RESEND_FROM_EMAIL ?? 'reservations@resend.dev'}>`;
+const BNB_NAME = process.env.NEXT_PUBLIC_BNB_NAME ?? 'Medley Bed & Breakfast';
+const BNB_EMAIL = process.env.NEXT_PUBLIC_BNB_EMAIL ?? 'hello@medleyinn.com';
+const BNB_PHONE = process.env.NEXT_PUBLIC_BNB_PHONE ?? '908-555-0000';
 
 // ─── Guest confirmation ───────────────────────────────────────────────────────
 
@@ -139,7 +139,7 @@ export async function sendBookingConfirmation(booking: Booking): Promise<void> {
       <p style="color: #9E9085; font-size: 12px; margin: 0;">
         ${BNB_NAME} · 
         <!-- TODO: Add real address -->
-        123 Maple Lane, Stowe, VT 05672
+        33 Sea View Drive, Lincolnville, ME 04849
       </p>
       <p style="color: #9E9085; font-size: 11px; margin: 8px 0 0;">
         Cancellation policy: Full refund if cancelled 7+ days before check-in.

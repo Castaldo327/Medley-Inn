@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════════
-// GET /api/availability?roomId=maple-suite
+// GET /api/availability?roomId=loon-suite
 //
 // Returns an array of booked date strings for the given room.
 // Used by the booking calendar to disable unavailable dates.

@@ -96,7 +96,7 @@ export default function Navbar() {
             <Link
               href="/"
               className="flex items-center gap-2.5 group"
-              aria-label="Vermont Bed & Breakfast — Home"
+              aria-label="Medley Bed & Breakfast — Home"
             >
               <div
                 className={cn(
@@ -118,7 +118,7 @@ export default function Navbar() {
                   )}
                 >
                   {/* TODO: Replace with actual B&B name */}
-                  Vermont Inn
+                  Medley Inn
                 </span>
                 <span
                   className={cn(
@@ -240,7 +240,7 @@ export default function Navbar() {
           >
             <Leaf size={16} className="text-[var(--color-sage)]" />
             <span className="font-display text-lg text-[var(--color-bark)]">
-              Vermont Inn
+              Medley Inn
             </span>
           </Link>
           <button
@@ -299,11 +299,11 @@ export default function Navbar() {
               Questions? Call us at
             </p>
             <a
-              href={`tel:${process.env.NEXT_PUBLIC_BNB_PHONE ?? '(802) 555-0100'}`}
+              href={`tel:${process.env.NEXT_PUBLIC_BNB_PHONE ?? '908-555-0000'}`}
               className="font-display text-lg text-[var(--color-bark)] hover:text-[var(--color-gold)] transition-colors"
             >
               {/* TODO: Replace with real phone number in .env.local */}
-              (802) 555-0100
+              908-555-0000
             </a>
           </div>
         </nav>

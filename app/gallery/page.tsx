@@ -9,7 +9,7 @@ import GalleryGrid from '@/components/gallery/GalleryGrid';
 export const metadata: Metadata = {
   title: 'Photo Gallery',
   description:
-    'Browse photos of our rooms, grounds, dining, and the Vermont landscape surrounding the inn. See what awaits you.',
+    'Browse photos of our rooms, grounds, dining, and the Maine landscape surrounding the inn. See what awaits you.',
 };
 
 export default function GalleryPage() {

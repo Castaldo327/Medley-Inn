@@ -147,7 +147,7 @@ export default function GuestDetailsForm({
             type="tel"
             value={details.guestPhone}
             onChange={(e) => onChange({ guestPhone: e.target.value })}
-            placeholder="(802) 555-0100"
+            placeholder="908-555-0000"
             className="input"
             required
             autoComplete="tel"

@@ -12,8 +12,8 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : (null as unknown as Resend);
 
-const BNB_NAME  = process.env.NEXT_PUBLIC_BNB_NAME  ?? 'Vermont Bed & Breakfast';
-const BNB_EMAIL = process.env.NEXT_PUBLIC_BNB_EMAIL ?? 'hello@your-bnb.com';
+const BNB_NAME  = process.env.NEXT_PUBLIC_BNB_NAME  ?? 'Medley Bed & Breakfast';
+const BNB_EMAIL = process.env.NEXT_PUBLIC_BNB_EMAIL ?? 'hello@medleyinn.com';
 const FROM      = `${process.env.RESEND_FROM_NAME ?? BNB_NAME} <${process.env.RESEND_FROM_EMAIL ?? 'onboarding@resend.dev'}>`;
 
 // ─── Validation schema ────────────────────────────────────────────────────────
@@ -100,8 +100,8 @@ export async function POST(req: NextRequest) {
             </div>
             <div style="background: #EDE5D0; padding: 20px 32px; text-align: center;">
               <p style="font-size: 12px; color: #9E9085; margin: 0;">
-                ${BNB_NAME} · ${process.env.NEXT_PUBLIC_BNB_ADDRESS ?? '123 Maple Lane, Stowe, VT'}<br />
-                <a href="mailto:${BNB_EMAIL}" style="color: #7A8C6E;">${BNB_EMAIL}</a> · ${process.env.NEXT_PUBLIC_BNB_PHONE ?? '(802) 555-0100'}
+                ${BNB_NAME} · ${process.env.NEXT_PUBLIC_BNB_ADDRESS ?? '123 Maple Lane, Linconsville, VT'}<br />
+                <a href="mailto:${BNB_EMAIL}" style="color: #7A8C6E;">${BNB_EMAIL}</a> · ${process.env.NEXT_PUBLIC_BNB_PHONE ?? '908-555-0000'}
               </p>
             </div>
           </div>

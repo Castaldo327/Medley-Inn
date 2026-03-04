@@ -88,8 +88,8 @@ export default async function BookingSuccessPage({ searchParams }: SuccessPagePr
     return <GenericSuccess />;
   }
 
-  const BNB_PHONE = process.env.NEXT_PUBLIC_BNB_PHONE ?? '(802) 555-0100';
-  const BNB_EMAIL = process.env.NEXT_PUBLIC_BNB_EMAIL ?? 'hello@your-bnb.com';
+  const BNB_PHONE = process.env.NEXT_PUBLIC_BNB_PHONE ?? '908-555-0000';
+  const BNB_EMAIL = process.env.NEXT_PUBLIC_BNB_EMAIL ?? 'hello@medleyinn.com';
 
   return (
     <div className="min-h-screen bg-[var(--color-cream)] flex items-center justify-center px-4 py-20">

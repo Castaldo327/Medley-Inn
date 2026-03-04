@@ -6,7 +6,7 @@ import { Leaf, Heart, MapPin, Calendar, Award, Users } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Learn the story behind our lovingly restored 1847 Vermont farmhouse inn. Meet your hosts and discover what makes a stay with us truly special.',
+    'Learn the story behind our lovingly restored 1847 Maine farmhouse inn. Meet your hosts and discover what makes a stay with us truly special.',
 };
 
 const VALUES = [
@@ -18,7 +18,7 @@ const VALUES = [
   },
   {
     icon: Leaf,
-    title: 'Rooted in Vermont',
+    title: 'Rooted in Maine',
     description:
       'Local ingredients, local craftsmanship, and deep ties to the community around us.',
   },
@@ -37,11 +37,10 @@ const VALUES = [
 ];
 
 const MILESTONES = [
-  { year: '1847', event: 'The farmhouse is built by the original homesteading family' },
-  { year: '1920s', event: 'The property becomes a working dairy farm' },
-  { year: '2018', event: 'We discover the property and fall in love with its story' },
-  { year: '2019', event: 'A year-long restoration begins — every beam preserved' },
-  { year: '2020', event: 'The inn opens its doors and welcomes its first guests' },
+  { year: '1847', event: 'The house is built by the original famil or some shit propably around this itme' },
+  { year: '1939', event: 'Wolrd War Two' },
+  { year: '2026', event: 'We discover the property and fall in love with its story' },
+  { year: '2027', event: 'The inn opens its doors and welcomes its first guests' },
 ];
 
 export default function AboutPage() {
@@ -58,7 +57,7 @@ export default function AboutPage() {
             className="font-serif max-w-xl mx-auto leading-relaxed"
             style={{ color: 'rgba(245,240,232,0.75)' }}
           >
-            A lovingly restored 1847 farmhouse where Vermont hospitality
+            A lovingly restored Maine farmhouse inn. Warm hospitality, farm-fresh breakfasts, and an unforgettable New England experience.
             feels like coming home.
           </p>
         </div>
@@ -71,8 +70,8 @@ export default function AboutPage() {
             {/* Image */}
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-[var(--shadow-warm-xl)]">
               <Image
-                src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=900&q=85"
-                alt="The Vermont farmhouse inn in autumn"
+                src="/images/gallery/IMG_1181.jpg"
+                alt=""
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -88,24 +87,13 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-5">
                 <p className="font-serif text-[var(--color-bark-light)] leading-relaxed">
-                  We found this place on a back road in Stowe, half-hidden by
-                  overgrown maples and a century of quiet neglect. The bones were
-                  extraordinary — hand-hewn beams, wide-plank floors, stone
-                  foundations that had held fast since 1847.
+                  some sappy stuff.
                 </p>
                 <p className="font-serif text-[var(--color-bark-light)] leading-relaxed">
-                  What began as a weekend project became a year-long labor of love.
-                  We stripped paint, rebuilt porches, sourced period-appropriate
-                  fixtures, and slowly brought the farmhouse back to life — not as
-                  a museum piece, but as a place where people could feel genuinely
-                  at home.
+                 more sappy stuff.
                 </p>
                 <p className="font-serif text-[var(--color-stone)] leading-relaxed">
-                  Today, the inn is our home and our life's work. Every morning we
-                  cook breakfast with eggs from our small flock, produce from the
-                  kitchen garden, and maple syrup from the farm down the road. We
-                  know every trail, every restaurant, every hidden gem in this valley
-                  — and we love sharing it all with our guests.
+                  blah blah blah.
                 </p>
               </div>
             </div>
@@ -197,20 +185,20 @@ export default function AboutPage() {
             <div>
               <span className="eyebrow">The Location</span>
               <h2 className="font-display text-[var(--color-bark)] mb-5">
-                In the Heart of Stowe
+                In the Heart of Linconsville
               </h2>
               <p className="font-serif text-[var(--color-bark-light)] leading-relaxed mb-4">
-                Nestled on a quiet country lane just minutes from Stowe village,
+                Nestled on a quiet country lane just minutes from Linconsville village,
                 we're perfectly positioned between the mountain and the meadow.
                 Close enough for morning errands, remote enough to hear nothing
                 but birdsong.
               </p>
               <div className="space-y-3 mb-8">
                 {[
-                  '12 minutes to Stowe Mountain Resort',
-                  '5 minutes to Stowe village center',
+                  '12 minutes to Camden Snow Bowl',
+                  '20 minutes to Camden village center',
                   '2.4 miles to the nearest hiking trailhead',
-                  '45 minutes to Burlington International Airport',
+                  '1.5 hours from Portland International Airport',
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <MapPin size={14} className="text-[var(--color-sage)] shrink-0" />
@@ -234,7 +222,7 @@ export default function AboutPage() {
                     Interactive map coming soon
                   </p>
                   <a
-                    href="https://maps.google.com/?q=Stowe+Vermont"
+                    href="https://maps.google.com/?q=Linconsville+Maine"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-sans text-xs text-[var(--color-sage)] hover:text-[var(--color-sage-dark)] underline underline-offset-2 mt-2 inline-block"
@@ -272,7 +260,7 @@ export default function AboutPage() {
             className="font-serif max-w-md mx-auto mb-8 leading-relaxed"
             style={{ color: 'rgba(245,240,232,0.7)' }}
           >
-            Four unique rooms, each with its own story. Book direct for the best
+            Six unique rooms, each with its own story. Book direct for the best
             rate and a personal welcome.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

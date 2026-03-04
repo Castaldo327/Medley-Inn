@@ -7,6 +7,46 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'photos.zillowstatic.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'nyssaskitchen.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'plus.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.downeast.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'visitmaine.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'unnecessaryclimb.wordpress.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.countryinnmaine.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.imagerenderer.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'summerfeet.net',
+      },
+      {
+        protocol: 'https',
+        hostname: 'wolfcoveinn.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.imagerenderer.com',
+      },
       // ─── Cloudinary ───────────────────────────────────────────────────────────
       // TODO: Replace 'your-cloud-name' with your Cloudinary cloud name
       // Sign up free at https://cloudinary.com

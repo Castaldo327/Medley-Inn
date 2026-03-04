@@ -92,7 +92,7 @@ export function toCents(dollars: number): number {
 
 /**
  * Converts a slug to a human-readable title.
- * e.g. "maple-suite" → "Maple Suite"
+ * e.g. "loon-suite" → "Maple Suite"
  */
 export function slugToTitle(slug: string): string {
   return slug
@@ -143,6 +143,6 @@ export function validateDateRange(
  * Generates a page title with site name appended.
  */
 export function pageTitle(title: string): string {
-  const siteName = process.env.NEXT_PUBLIC_BNB_NAME ?? 'Vermont Bed & Breakfast';
+  const siteName = process.env.NEXT_PUBLIC_BNB_NAME ?? 'Medley Bed & Breakfast';
   return `${title} | ${siteName}`;
 }

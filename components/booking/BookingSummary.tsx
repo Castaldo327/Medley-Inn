@@ -35,7 +35,7 @@ export default function BookingSummary({
     );
   }
 
-  const taxRate    = 0.09; // Vermont rooms & meals tax — TODO: verify current rate
+  const taxRate    = 0.09; // Maine rooms & meals tax — TODO: verify current rate
   const taxAmount  = total * taxRate;
   const grandTotal = total + taxAmount;
 

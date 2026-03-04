@@ -197,7 +197,7 @@ export default function ContactForm() {
             type="tel"
             value={form.phone}
             onChange={(e) => update('phone', e.target.value)}
-            placeholder="(802) 555-0100"
+            placeholder="908-555-0000"
             autoComplete="tel"
             className="input"
           />

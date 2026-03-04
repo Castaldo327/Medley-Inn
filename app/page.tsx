@@ -25,7 +25,7 @@ import Link              from 'next/link';
 export const metadata: Metadata = {
   // Root layout handles the default title; this overrides for homepage
   title: {
-    absolute: `${process.env.NEXT_PUBLIC_BNB_NAME ?? 'Vermont Bed & Breakfast'} — A Vermont Inn`,
+    absolute: `${process.env.NEXT_PUBLIC_BNB_NAME ?? 'Medley Bed & Breakfast'} — A Medley Inn`,
   },
 };
 
@@ -76,12 +76,12 @@ export default function HomePage() {
           </div>
 
           <span className="eyebrow" style={{ color: 'var(--color-gold-light)' }}>
-            Your Vermont Escape Awaits
+            Your Maine Escape Awaits
           </span>
 
           <h2 className="font-display text-[var(--color-cream)] mt-2 mb-4 max-w-2xl mx-auto">
             {/* TODO: Update with real inn name */}
-            Ready to Experience Vermont?
+            Ready to Experience Maine?
           </h2>
 
           <p className="font-serif text-[rgba(245,240,232,0.72)] max-w-xl mx-auto mb-10 leading-relaxed">

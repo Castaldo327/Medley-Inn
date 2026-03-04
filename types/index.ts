@@ -19,8 +19,8 @@ export interface RoomAmenity {
 }
 
 export interface Room {
-  id: string;               // URL-safe slug, e.g. "maple-suite"
-  name: string;             // Display name, e.g. "The Maple Suite"
+  id: string;               // URL-safe slug, e.g. "loon-suite"
+  name: string;             // Display name, e.g. "The Loon Suite"
   tagline: string;          // Short one-liner shown on cards
   description: string;      // Full markdown-capable description
   pricePerNight: number;    // USD, in dollars (not cents)

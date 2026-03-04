@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils';
 // TODO: Replace with real hero photo
 const HERO_IMAGE = {
   src:    'https://photos.zillowstatic.com/fp/d064ec8091a4066cdcf85651ff056c57-cc_ft_1536.webp',
-  alt:    'Vermont countryside in autumn — rolling hills and farmland',
+  alt:    'Maine countryside in autumn — rolling hills and farmland',
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -47,7 +47,7 @@ export default function Hero() {
   return (
     <section
       className="relative w-full min-h-screen flex flex-col justify-center overflow-hidden"
-      aria-label="Welcome to Vermont Bed & Breakfast"
+      aria-label="Welcome to Medley Bed & Breakfast"
     >
       {/* ── Background image ── */}
       <div className="absolute inset-0 z-0">
@@ -75,7 +75,7 @@ export default function Hero() {
           style={{ animationDelay: '100ms' }}
         >
           {/* TODO: Replace with real location / tagline descriptor */}
-          Stowe, Vermont · Est. 1847
+          Lincolnsville, Maine - est 2026
         </span>
 
         {/* Main headline */}
@@ -85,7 +85,7 @@ export default function Hero() {
         >
           {/* TODO: Replace with real inn name and tagline */}
           A Place to Rest.<br />
-          <em className="italic text-[var(--color-gold-light)]">A Vermont Story.</em>
+          <em className="italic text-[var(--color-gold-light)]">In Coastal Maine.</em>
         </h1>
 
         {/* Subheadline */}
@@ -94,8 +94,8 @@ export default function Hero() {
           style={{ animationDelay: '400ms' }}
         >
           {/* TODO: Replace with real description */}
-          Four unique rooms in a lovingly restored 1847 farmhouse. Farm-fresh
-          breakfasts, mountain views, and the warmth of true Vermont hospitality.
+          Six unique rooms in a lovingly restored coastal Victorian. Farm-fresh
+          breakfasts, Oceanm views, and the warmth of true Maine hospitality.
         </p>
 
         {/* ── Quick-search bar ── */}

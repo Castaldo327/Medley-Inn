@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 
 const CONTACT = {
   // TODO: Replace with real address
-  address:       '123 Maple Lane, Stowe, VT 05672',
+  address:       '33 Sea View Drive, Lincolnville, ME 04849',
   // TODO: Replace with real phone
-  phone:         '(802) 555-0100',
+  phone:         '908-555-0000',
   // TODO: Replace with real email
-  email:         'hello@your-bnb.com',
+  email:         'hello@medleyinn.com',
   // TODO: Update check-in/out times if different
   checkin:       '3:00 PM – 8:00 PM',
   checkout:      'By 11:00 AM',

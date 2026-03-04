@@ -38,26 +38,26 @@ const dmSans = DM_Sans({
 // ─── Metadata ────────────────────────────────────────────────────────────────
 // TODO: Update all metadata with real business info before launch
 
-const BNB_NAME = process.env.NEXT_PUBLIC_BNB_NAME ?? 'Vermont Bed & Breakfast';
+const BNB_NAME = process.env.NEXT_PUBLIC_BNB_NAME ?? 'Medley Bed & Breakfast';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://your-bnb.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BNB_NAME} — A Vermont Inn`,
+    default: `${BNB_NAME} — A Medley Inn`,
     template: `%s | ${BNB_NAME}`,
   },
   description:
-    'A lovingly restored Vermont farmhouse inn offering warm hospitality, farm-fresh breakfasts, and an unforgettable New England experience. Book your stay today.',
+    'A lovingly restored Maine farmhouse inn offering warm hospitality, farm-fresh breakfasts, and an unforgettable New England experience. Book your stay today.',
   // TODO: Replace with real keywords relevant to the B&B location
   keywords: [
-    'Vermont bed and breakfast',
-    'Vermont inn',
-    'Vermont B&B',
-    'Vermont lodging',
+    'Maine bed and breakfast',
+    'Medley Inn',
+    'Maine B&B',
+    'Maine lodging',
     'New England bed and breakfast',
-    'romantic getaway Vermont',
-    'Vermont foliage',
+    'romantic getaway Maine',
+    'Maine foliage',
   ],
   authors: [{ name: BNB_NAME }],
   creator: BNB_NAME,
@@ -66,23 +66,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: BNB_NAME,
-    title: `${BNB_NAME} — A Vermont Inn`,
+    title: `${BNB_NAME} — A Medley Inn`,
     description:
-      'A lovingly restored Vermont farmhouse inn. Warm hospitality, farm-fresh breakfasts, and an unforgettable New England experience.',
+      'A lovingly restored Maine farmhouse inn. Warm hospitality, farm-fresh breakfasts, and an unforgettable New England experience.',
     // TODO: Add a real OG image at /public/og-image.jpg (1200×630px)
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: `${BNB_NAME} — Vermont Bed & Breakfast`,
+        alt: `${BNB_NAME} — Medley Bed & Breakfast`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${BNB_NAME} — A Vermont Inn`,
-    description: 'A lovingly restored Vermont farmhouse inn.',
+    title: `${BNB_NAME} — A Medley Inn`,
+    description: 'A lovingly restored Maine farmhouse inn.',
     images: ['/og-image.jpg'],
   },
   robots: {

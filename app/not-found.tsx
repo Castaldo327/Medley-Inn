@@ -38,7 +38,7 @@ export default function NotFound() {
           Looks Like You Took a Wrong Turn
         </h1>
         <p className="font-serif text-[var(--color-stone)] leading-relaxed mb-10">
-          No worries — it happens on Vermont back roads too. The page
+          No worries — it happens on Maine back roads too. The page
           you&apos;re looking for doesn&apos;t exist, but there&apos;s plenty
           to explore from here.
         </p>

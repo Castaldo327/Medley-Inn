@@ -1,8 +1,8 @@
 // ════════════════════════════════════════════════════════════════════════════
 // LOCATION HIGHLIGHT COMPONENT
 // Full-bleed section with split layout:
-//   Left:  atmospheric photo of the Vermont landscape
-//   Right: "Why Vermont" copy + top activity teasers + CTA
+//   Left:  atmospheric photo of the Maine landscape
+//   Right: "Why Maine" copy + top activity teasers + CTA
 //
 // TODO: Replace image src with real local landscape / activity photo
 // ════════════════════════════════════════════════════════════════════════════
@@ -56,10 +56,10 @@ export default function LocationHighlight() {
           <div className="relative">
             {/* Main image */}
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-[var(--shadow-warm-xl)]">
-              {/* TODO: Replace src with real Vermont landscape photo — /public/images/hero/location.jpg */}
+              {/* TODO: Replace src with real Maine landscape photo — /public/images/hero/location.jpg */}
               <Image
-                src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=900&q=85"
-                alt="Vermont autumn landscape — rolling hills and farmland"
+                src="https://images.downeast.com/wp-content/uploads/2022/09/2210_Foliage23.jpg.webp?t=492096"
+                alt="Maine autumn landscape — rolling hills and farmland"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -75,7 +75,7 @@ export default function LocationHighlight() {
                 12 min
               </p>
               <p className="font-sans text-xs text-[rgba(245,240,232,0.7)] leading-tight">
-                to Stowe Mountain Resort
+                to Camden Snow Bowl
               </p>
               <div className="mt-3 pt-3 border-t border-[rgba(245,240,232,0.15)]">
                 {/* TODO: Update "2.4 mi" with real distance to nearest hiking trailhead */}
@@ -104,18 +104,18 @@ export default function LocationHighlight() {
               id="location-heading"
               className="font-display text-[var(--color-bark)] mb-5"
             >
-              Vermont, in Every{' '}
+              Maine, in Every{' '}
               <em className="italic text-[var(--color-sage)]">Season</em>
             </h2>
             {/* TODO: Replace with real copy about the B&B location and surroundings */}
             <p className="font-serif text-[var(--color-bark-light)] leading-relaxed mb-4">
-              We're tucked into the heart of Vermont's most celebrated landscape —
+              We're tucked into the heart of Maine's most celebrated landscape —
               close enough to the village for a morning coffee run, remote enough
               to hear nothing but birdsong from your window.
             </p>
             <p className="font-serif text-[var(--color-stone)] leading-relaxed mb-10">
               Whatever brought you here — the foliage, the skiing, the hiking, or
-              simply the need to exhale — Vermont rewards it in every season.
+              simply the need to exhale — Maine rewards it in every season.
             </p>
 
             {/* Season highlights */}

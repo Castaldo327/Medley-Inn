@@ -24,7 +24,7 @@ const DETAILS = [
   },
   {
     icon: Coffee,
-    label: 'Vermont Maple & Local Honey',
+    label: 'Maine Maple & Local Honey',
     description: 'Sourced from neighbours down the road',
   },
   {
@@ -47,7 +47,7 @@ export default function BreakfastBanner() {
           {/* TODO: Replace src with real breakfast/dining photo — /public/images/home/breakfast.jpg */}
           <Image
             src="https://photos.zillowstatic.com/fp/d064ec8091a4066cdcf85651ff056c57-cc_ft_1536.webp"
-            alt="A full Vermont farmhouse breakfast — fresh eggs, pastries, and local maple syrup"
+            alt="A full Maine farmhouse breakfast — fresh eggs, pastries, and local maple syrup"
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -74,7 +74,7 @@ export default function BreakfastBanner() {
             </h2>
             <p className="font-serif text-[rgba(245,240,232,0.78)] leading-relaxed mb-8 max-w-md">
               {/* TODO: Replace with real breakfast description */}
-              Every stay begins with a full Vermont breakfast — not a continental
+              Every stay begins with a full Maine breakfast — not a continental
               afterthought. We cook to order, use what's in season, and take
               pride in sending you off well-fed for whatever the day holds.
             </p>

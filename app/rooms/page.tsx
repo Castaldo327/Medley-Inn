@@ -13,7 +13,7 @@ import { formatDisplayDate } from '@/lib/utils';
 export const metadata: Metadata = {
   title: 'Our Rooms',
   description:
-    'Four unique rooms in a lovingly restored Vermont farmhouse. Each thoughtfully appointed with local craftsmanship and quality linens. Book direct for the best rate.',
+    'Six unique rooms in a lovingly restored coastal Victorian. Farm-fresh breakfasts, Ocean views, and the warmth of true Maine hospitality.',
 };
 
 interface RoomsPageProps {
@@ -41,7 +41,7 @@ export default function RoomsPage({ searchParams }: RoomsPageProps) {
           <h1 className="mt-2 mb-3">Our Rooms</h1>
           <p className="font-serif text-[rgba(245,240,232,0.75)] max-w-xl mx-auto leading-relaxed">
             Four distinct rooms — each with its own character, views, and story.
-            All include a full Vermont breakfast each morning.
+            All include a full Maine breakfast each morning.
           </p>
 
           {/* Search context banner — shown when arriving from hero search */}
@@ -112,7 +112,7 @@ export default function RoomsPage({ searchParams }: RoomsPageProps) {
             {[
               {
                 title: 'Breakfast Included',
-                body:  'Every room rate includes a full Vermont farmhouse breakfast for all guests each morning.',
+                body:  'Every room rate includes a full Maine farmhouse breakfast for all guests each morning.',
               },
               {
                 title: 'Free Cancellation',
